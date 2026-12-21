@@ -1,0 +1,19 @@
+# superdsh 的 profile patch 层。
+#
+# 这个文件是 bundle 的运行时内容：bundle 被加进某个 profile 的
+# `dsh.profile.bundles` 之后，这里 insert 的每一行都会成为会话运行时的一个插件。
+#
+# id 统一加 `superdsh-` 前缀：patch 是按 id 定位的，撞 id 会覆盖别的插件。
+# 每一行只负责「装哪个包、给什么配置」，代码在包的 src/ 里。
+
+- insert:
+    # 命令分级 + 审批门：监听 tools/pre-execute，按 argv 判定。
+    # 危险命令返回 ask 交给 dsh 的审批服务，禁招直接 deny。
+    - id: superdsh-policy-gate
+      name: 'superdsh-bundle'
+      config:
+        # 空数组 = 用会话创建时的工作目录作为唯一允许的根。
+        # 要放开到父目录时，在这里列绝对路径。
+        roots: []
+        # Windows 实际 shell 是 pwsh；两个都列上，避免默认安装在 Windows 上失效。
+        tools: ['bash', 'pwsh']

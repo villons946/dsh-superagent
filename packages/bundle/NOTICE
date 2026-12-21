@@ -1,0 +1,10 @@
+SuperAgent for DSH
+Copyright 2026 villons946
+
+Licensed under the Apache License, Version 2.0.
+See LICENSE for the full terms.
+
+This independent project includes portions of @deepseek-ai/cosmokit and
+@deepseek-ai/schemastery. Their original MIT license texts and attribution
+are included in packages/bundle/THIRD_PARTY_NOTICES.md in the source
+distribution and THIRD_PARTY_NOTICES.md in the plugin package.

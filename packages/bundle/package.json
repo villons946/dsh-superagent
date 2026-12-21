@@ -1,0 +1,32 @@
+{
+  "name": "superdsh-bundle",
+  "version": "0.0.3-rc.1",
+  "description": "SuperAgent for DSH — session handoff and result receipts",
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.4.0"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "cordis.patch.yml",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "Apache-2.0",
+  "private": true,
+  "author": "villons946"
+}

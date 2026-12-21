@@ -1,0 +1,11 @@
+node_modules/
+dist/
+packages/bundle/lib/
+*.tsbuildinfo
+.env*
+.npmrc
+*.log
+*.tgz
+*.zip
+.dsh/
+coverage/
